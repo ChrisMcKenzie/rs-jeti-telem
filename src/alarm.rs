@@ -63,7 +63,11 @@ pub fn encode_alarm_packet(packet: AlarmPacket, nf_second: u8, out: &mut [u8]) -
     }
     out[0] = 0x7E;
     out[1] = nf_second;
-    out[2] = if packet.with_reminder_tone { 0x23 } else { 0x22 };
+    out[2] = if packet.with_reminder_tone {
+        0x23
+    } else {
+        0x22
+    };
     out[3] = packet.letter;
     Some(4)
 }

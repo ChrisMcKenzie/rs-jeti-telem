@@ -86,18 +86,9 @@ impl DataType {
         match self {
             DataType::Int6 => 1,
             DataType::Int14 | DataType::Int14R2 | DataType::Int14R3 => 2,
-            DataType::Int22
-            | DataType::Int22TimeDate
-            | DataType::Int22R6
-            | DataType::Int22R7 => 3,
-            DataType::Int30
-            | DataType::Int30Gps
-            | DataType::Int30R10
-            | DataType::Int30R11 => 4,
-            DataType::Int38R12
-            | DataType::Int38R13
-            | DataType::Int38R14
-            | DataType::Int38R15 => 5,
+            DataType::Int22 | DataType::Int22TimeDate | DataType::Int22R6 | DataType::Int22R7 => 3,
+            DataType::Int30 | DataType::Int30Gps | DataType::Int30R10 | DataType::Int30R11 => 4,
+            DataType::Int38R12 | DataType::Int38R13 | DataType::Int38R14 | DataType::Int38R15 => 5,
         }
     }
 }
@@ -408,7 +399,9 @@ pub struct ExDataFieldIter<'a> {
 impl<'a> ExDataFieldIter<'a> {
     #[inline]
     pub fn new(variable_payload: &'a [u8]) -> Self {
-        Self { rest: variable_payload }
+        Self {
+            rest: variable_payload,
+        }
     }
 }
 
@@ -525,18 +518,14 @@ mod tests {
             raw_len: 2,
         };
         let mut out = [0u8; 32];
-        let n = encode_ex_data_packet(
-            0x9F,
-            0xA8A1,
-            0x555D,
-            &[f1, f2],
-            &mut out,
-        )
-        .unwrap();
-        assert_eq!(&out[..n], &[
-            0x7E, 0x9F, 0x4C, 0xA1, 0xA8, 0x5D, 0x55, 0x00, 0x11, 0xE8, 0x23, 0x21, 0x1B, 0x00,
-            0xF4,
-        ]);
+        let n = encode_ex_data_packet(0x9F, 0xA8A1, 0x555D, &[f1, f2], &mut out).unwrap();
+        assert_eq!(
+            &out[..n],
+            &[
+                0x7E, 0x9F, 0x4C, 0xA1, 0xA8, 0x5D, 0x55, 0x00, 0x11, 0xE8, 0x23, 0x21, 0x1B, 0x00,
+                0xF4,
+            ]
+        );
     }
 
     #[test]

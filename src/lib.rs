@@ -30,9 +30,8 @@ pub use ex::{
     decode_ex_packet, decode_next_data_field, encode_ex_data_packet, encode_ex_message_packet,
     encode_ex_text_packet, ex_frame_len, ex_variable_slice, find_and_decode_ex_packet,
     merge_type_len, pack_int14, split_type_len, unpack_int14, DataField, DataType, DecodeError,
-    ExDataFieldIter, EX_MAX_POST_TYPE_LEN, EX_PREFIX_LEN, SERIAL_MFG_THIRD_PARTY_MAX,
-    SERIAL_MFG_THIRD_PARTY_MIN,
-    ExMessageClass, ExPacket, ExPacketHeader, ExPacketKind, TextField,
+    ExDataFieldIter, ExMessageClass, ExPacket, ExPacketHeader, ExPacketKind, TextField,
+    EX_MAX_POST_TYPE_LEN, EX_PREFIX_LEN, SERIAL_MFG_THIRD_PARTY_MAX, SERIAL_MFG_THIRD_PARTY_MIN,
 };
 pub use expander::{decode_expander_escape, encode_expander_escape};
 pub use simple_text::{
