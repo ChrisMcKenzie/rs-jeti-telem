@@ -1,0 +1,15 @@
+[package]
+name = "jeti-telem"
+version = "0.1.0"
+edition = "2021"
+description = "JETI model telemetry protocol (EX, simple text, alarm) — no_std friendly"
+license = "MIT OR Apache-2.0"
+keywords = ["jeti", "telemetry", "no_std", "embedded", "uart"]
+categories = ["embedded", "no-std"]
+
+[features]
+default = []
+std = []
+
+[package.metadata.docs.rs]
+all-features = true
